@@ -33,7 +33,7 @@ Beyond mobile, I love shipping full-stack web projects on the side. I regularly 
 
 ---
 
-## 📊 GitHub Analytics
+<!-- ## 📊 GitHub Analytics
 
 <p align="center">
   <img src="https://github-readme-stats.vercel.app/api?username=jameschristianw&theme=dark&hide_border=true&include_all_commits=true&count_private=true" width="48%" />
@@ -52,7 +52,7 @@ Beyond mobile, I love shipping full-stack web projects on the side. I regularly 
 
 ![](https://github-contributor-stats.vercel.app/api?username=jameschristianw&limit=5&theme=dark&combine_all_yearly_contributions=true)
 
----
+--- -->
 
 ## ☕ Support My Work
 
