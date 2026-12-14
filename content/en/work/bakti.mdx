@@ -1,0 +1,50 @@
+## Why the church needed it
+
+Church records lived in spreadsheets kept by different people. Answering simple questions, such as who has a birthday this week, which children move up from Sunday school, or who in a rayon hasn't been seen in a month, meant chasing files.
+
+Bakti puts members, groups, services and attendance in one place. Ministry leaders can answer those questions in seconds, and the congregation can see what's on and read last Sunday's sermon.
+
+## Four apps, one API
+
+- **Public site** (Next.js): the church's website, with a calendar of every branch and fellowship service and an archive of sermon notes.
+- **Admin web** (Next.js): where admins, fellowship leaders and teachers manage members, services, sermons and events. New users get a short guided tour on their first login.
+- **Mobile app** (Flutter): for members and leaders, with Home, Calendar, Fellowship and Profile tabs. Teachers can record their class's attendance from Home.
+- **Chordbook** (Flutter, in progress): worship lyrics with ChordPro-style chords. You can show or hide the chords and transpose a song to any key.
+
+## Features
+
+- **Attendance by wadah and class**: each fellowship group and Sunday school class records who came, and the dashboard flags classes that haven't recorded the latest Sunday.
+- **Sermons**: one per service, with preacher, main verse, notes and a YouTube link, shown on the public site.
+- **Pastors and church origins**, so guest preachers can be added once and picked again later.
+- **Member profiles** with education, occupation and the ministries each person serves in. Visitors are listed without needing a full member record.
+- **Birthday and age reports** for the congregation and each group, plus member exports.
+- **Images** for members, pastors, sermon covers and events, stored in Cloudflare R2.
+- **Roles and scopes**: church admins see everything, and fellowship leaders see their own fellowship.
+
+## Architecture
+
+<ArchitectureDiagram
+  clients={["Public site", "Admin web", "Mobile app"]}
+  api="Go API (Gin)"
+  services={["Supabase (Postgres + Auth)", "Cloudflare R2 (images)"]}
+  label="The public site, admin web and mobile app all call one Go API (Gin), which uses Supabase for data and sign-in and Cloudflare R2 for images."
+/>
+
+The Go API holds the business rules, such as who can manage which service and how Sunday school promotion works. Supabase stores the data and handles sign-in for both the web and the app. R2 stores images cheaply.
+
+## How I run it
+
+I build it alone, with three repos that share a `staging` branch. A feature such as sermons or image uploads lands as one PR in each repo, written up so the API, web and app changes can be read side by side. Most of the work comes in rounds of feedback from the church's admins, who use it every week.
+
+## What's next
+
+- **Event registration with QRIS payment**: members sign up themselves and their family for retreats, and one payment can cover several people.
+- **Chordbook** joins the rest of Bakti, so the worship team's songs live alongside the services they're sung in.
+
+## Screens
+
+All member data in these screenshots is fake.
+
+<ImageSlot label="Attendance by wadah" />
+
+<ImageSlot label="Sermon notes on the public site" />

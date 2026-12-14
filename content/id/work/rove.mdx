@@ -1,0 +1,32 @@
+{/* Hanya gambaran umum sampai Rove menyetujui tampilan layar dan penamaan. Tinjau sebelum rilis. */}
+
+## Apa yang dilakukan aplikasi ini
+
+Rove adalah aplikasi travel rewards. Member mengumpulkan miles dan memakainya untuk perjalanan, dan aplikasi ini memungkinkan mereka mencari, membandingkan, dan memesan hotel tanpa keluar dari aplikasi.
+
+## Bagian yang saya pegang
+
+Saya mengerjakan sisi pemesanan hotel:
+
+- **Pemesanan hotel**, dari hasil pencarian, pemilihan kamar, sampai pemesanan terkonfirmasi.
+- **Checkout bayar di hotel**, supaya tamu bisa memesan sekarang dan membayar di properti.
+- **Tampilan harga per malam**, supaya menginap lama mudah dibandingkan sekilas.
+- **Benefit status tier**, menunjukkan apa yang didapat member di setiap hotel sesuai tier-nya.
+- **Deep link** yang membuka hotel atau pemesanan yang tepat langsung dari pesan atau email.
+- **UI sesuai Figma**: jarak, tipografi, dan state dibuat sama dengan file desain.
+
+<ImageSlot label="Layar alur pemesanan" />
+
+## Stack
+
+- **Aplikasi**: React Native dan Expo, ditulis dengan TypeScript.
+- **Data dan state**: TanStack Query untuk data dari server, Zustand untuk state aplikasi, dan Zod untuk memeriksa respons API.
+- **UI**: design system internal di atas Shopify Restyle, React Navigation, Reanimated untuk animasi, FlashList untuk daftar panjang, dan Mapbox untuk peta explore penerbangan.
+- **Kualitas**: Jest dan React Native Testing Library untuk tes, Sentry untuk laporan crash dan error, serta feature flag Statsig untuk merilis fitur bertahap.
+- **Desain**: Figma, dengan komponen yang dipetakan ke kode lewat Code Connect.
+
+## Yang saya pelajari
+
+- Uang dan tanggal butuh satu sumber kebenaran. Harga per malam, pajak, dan diskon tier harus sama di setiap layar, jadi semuanya diformat di satu tempat.
+- Deep link adalah fitur, bukan sekadar plumbing. Setiap link butuh layar tujuan yang masuk akal, baik user sudah login maupun belum.
+- Mengikuti Figma dengan teliti lebih cepat dalam jangka panjang: lebih sedikit putaran review, dan desain serta build tetap selaras.
