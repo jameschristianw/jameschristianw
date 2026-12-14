@@ -7,7 +7,7 @@ export const projects: Project[] = [
     title: "Rove",
     role: "Mobile Developer · React Native + TypeScript",
     summary:
-      "I build flight booking and the Rove stroveram in the Rove app, from flight search to tier progress.",
+      "I build flight booking and the Rove status program in the Rove app, from flight search to tier progress.",
     bullets: [
       "Flight search, fares and checkout",
       "Seats and saved travelers",
