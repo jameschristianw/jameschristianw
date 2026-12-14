@@ -1,0 +1,50 @@
+## Mengapa gereja membutuhkannya
+
+Data jemaat tersimpan di spreadsheet yang dipegang orang yang berbeda-beda. Menjawab pertanyaan sederhana, seperti siapa yang berulang tahun minggu ini, anak mana yang naik kelas dari sekolah Minggu, atau siapa di sebuah rayon yang sudah sebulan tidak terlihat, berarti harus mencari ke banyak file.
+
+Bakti menyatukan data anggota, wadah, ibadah, dan kehadiran di satu tempat. Pemimpin pelayanan bisa menjawab pertanyaan itu dalam hitungan detik, dan jemaat bisa melihat jadwal ibadah serta membaca khotbah Minggu lalu.
+
+## Empat aplikasi, satu API
+
+- **Situs publik** (Next.js): website gereja, dengan kalender ibadah semua cabang dan wadah serta arsip catatan khotbah.
+- **Web admin** (Next.js): tempat admin, pemimpin wadah, dan guru mengelola anggota, ibadah, khotbah, dan acara. Pengguna baru mendapat tur singkat saat pertama kali masuk.
+- **Aplikasi mobile** (Flutter): untuk jemaat dan pemimpin, dengan tab Beranda, Kalender, Persekutuan, dan Profil. Guru bisa mencatat kehadiran kelasnya langsung dari Beranda.
+- **Chordbook** (Flutter, sedang dikerjakan): lirik pujian dengan chord bergaya ChordPro. Chord bisa ditampilkan atau disembunyikan, dan lagu bisa ditranspos ke kunci apa pun.
+
+## Fitur
+
+- **Kehadiran per wadah dan kelas**: setiap wadah dan kelas sekolah Minggu mencatat siapa yang hadir, dan dasbor menandai kelas yang belum mencatat hari Minggu terakhir.
+- **Khotbah**: satu per ibadah, dengan pengkhotbah, ayat utama, catatan, dan tautan YouTube, tampil di situs publik.
+- **Daftar pendeta dan gereja asal**, sehingga pengkhotbah tamu cukup ditambahkan sekali dan bisa dipilih lagi nanti.
+- **Profil anggota** dengan pendidikan, pekerjaan, dan pelayanan yang dijalani. Simpatisan bisa dicatat tanpa data anggota lengkap.
+- **Laporan ulang tahun dan usia** untuk seluruh jemaat dan per wadah, serta ekspor data anggota.
+- **Foto** untuk anggota, pendeta, sampul khotbah, dan acara, disimpan di Cloudflare R2.
+- **Peran dan cakupan**: admin gereja melihat semuanya, pemimpin wadah melihat wadahnya sendiri.
+
+## Arsitektur
+
+<ArchitectureDiagram
+  clients={["Situs publik", "Web admin", "Aplikasi"]}
+  api="Go API (Gin)"
+  services={["Supabase (Postgres + Auth)", "Cloudflare R2 (foto)"]}
+  label="Situs publik, web admin, dan aplikasi mobile memanggil satu Go API (Gin), yang memakai Supabase untuk data dan login serta Cloudflare R2 untuk foto."
+/>
+
+Go API memegang aturan bisnis, seperti siapa boleh mengelola ibadah mana dan bagaimana kenaikan kelas sekolah Minggu bekerja. Supabase menyimpan data dan menangani login untuk web dan aplikasi. R2 menyimpan foto dengan biaya murah.
+
+## Cara saya mengerjakannya
+
+Saya mengerjakannya sendiri, dengan tiga repo yang berbagi branch `staging`. Satu fitur, seperti khotbah atau unggah foto, masuk sebagai satu PR di setiap repo, ditulis supaya perubahan API, web, dan aplikasi bisa dibaca berdampingan. Sebagian besar pekerjaan datang dari masukan admin gereja yang memakainya setiap minggu.
+
+## Selanjutnya
+
+- **Pendaftaran acara dengan pembayaran QRIS**: jemaat mendaftarkan diri dan keluarganya untuk retret, dan satu pembayaran bisa untuk beberapa orang.
+- **Chordbook** bergabung dengan Bakti, sehingga lagu tim pujian ada di tempat yang sama dengan ibadahnya.
+
+## Tampilan
+
+Semua data anggota di tangkapan layar ini adalah data palsu.
+
+<ImageSlot label="Kehadiran per wadah" />
+
+<ImageSlot label="Catatan khotbah di situs publik" />

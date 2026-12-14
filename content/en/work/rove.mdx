@@ -1,0 +1,49 @@
+{/* High-level only until Rove agrees to screens and naming. Review before launch. */}
+
+## What the app does
+
+Rove is a travel rewards app. Members earn miles and spend them on travel, and they can search for, compare and book flights and hotels without leaving the app.
+
+## Flight booking
+
+Most of my work is on flights, from search to a confirmed booking:
+
+- **Search and explore**: flight deals on a globe with the selected route drawn on it, a price calendar, and price filters that use the highest price in the results.
+- **Results and fares**: round trips and transfer itineraries, with the outbound flight, durations and next-day arrivals shown correctly. Fare brands, bag allowances and change policies are shown for each fare.
+- **Passengers and seats**: saved travelers, frequent flyer numbers and seat selection, with one seat per passenger on each flight.
+- **Checkout**: pay with cash, miles or both, earning miles on the cash part. After booking, the confirmation suggests hotel deals at the destination.
+- **Deep links** that open a flight offer straight on the passenger details page.
+
+<ImageSlot label="Flight search and checkout screens" />
+
+## Rove status
+
+Rove status is the app's membership program. Members reach Gold, Platinum or Diamond by earning Qualifying Miles on hotels, flights, dining and shopping booked through Rove, along with a minimum number of qualifying transactions each calendar year. Each tier adds benefits such as hotel discounts, award nights, miles boosts, better transfer terms and priority support.
+
+I build most of the app side of the program:
+
+- **Status page**, with a comparison of what each tier gets, how to qualify, and member protections such as parental pause. Most benefit values come from the API instead of being hard-coded.
+- **Progress card on Home**, showing how many miles are left to the next tier. Once the miles are met, it switches to counting the remaining transactions. Members who were gifted a tier see the same progress as members who earned one.
+- **Status across the app**: tier discounts and perks in hotel results, tier transfer bonuses when moving miles, and the Qualifying Miles a booking earned, marked posted, pending or failed.
+- **Tier styling** in light and dark mode, with gradients and glows for each tier, matched to Figma.
+
+<ImageSlot label="Status page and progress card" />
+
+## Hotels
+
+I also work on hotel booking: price-per-night display, pay-at-hotel checkout, tier benefits in hotel results, and deep links into a hotel or booking.
+
+## Stack
+
+- **App**: React Native and Expo, written in TypeScript.
+- **Data and state**: TanStack Query for server data, Zustand for app state, and Zod to check API responses.
+- **UI**: an in-house design system built on Shopify Restyle, React Navigation, Reanimated for animation, FlashList for long lists and Mapbox for the flight explore map.
+- **Quality**: Jest and React Native Testing Library for tests, Sentry for crash and error reports, and Statsig feature flags for gradual rollouts.
+- **Design**: Figma, with components mapped to code through Code Connect.
+
+## What I've learned
+
+- Flight times need care. Departures and arrivals are in different time zones, so I compare them as instants and show the local time with a +1 when a flight lands the next day.
+- Money needs one source of truth. Fares, taxes, miles and tier discounts have to agree on every screen, so I format them in one place.
+- Status depends on two numbers, miles and transactions, and on whether miles are posted or still pending. The progress card only says a member qualifies when the posted numbers actually meet the requirement.
+- Matching Figma closely saves time later. Reviews take fewer rounds, and the design and the build don't drift apart.
