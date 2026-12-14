@@ -6,7 +6,7 @@ export const profile: Profile = {
   meta: {
     title: "James Christian Wira · Mobile Developer (React Native)",
     description:
-      "Mobile developer in Indonesia with 4+ years shipping Android and iOS apps in React Native, Flutter and SwiftUI. Currently building flight booking and the status program at Rove.",
+      "Mobile developer in Indonesia with 4+ years shipping Android and iOS apps in React Native, Flutter and SwiftUI. Currently a mobile developer at Rove.",
     jobTitle: "Mobile Developer",
   },
   ui: {
@@ -31,7 +31,7 @@ export const profile: Profile = {
     headline:
       "I build mobile apps that feel right, from the Figma file to the store listing.",
     intro:
-      "I'm James, a mobile developer who has spent the last 4+ years shipping Android and iOS apps in React Native, Flutter and SwiftUI. Right now I build flight booking and the status program at Rove, and on the side I run Bakti, a membership system for my church.",
+      "I'm James, a mobile developer who has spent the last 4+ years shipping Android and iOS apps in React Native, Flutter and SwiftUI. Right now I'm a mobile developer at Rove, and on the side I run Bakti, a membership system for my church.",
     primaryCta: "GitHub",
     secondaryCta: "Get in touch",
     photoAlt: "James Christian Wira",

@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
-import { caseStudySlugs } from "@/content";
+import { publishedSlugs } from "@/content";
 import { locales, siteUrl } from "@/lib/i18n";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = ["", ...caseStudySlugs.map((slug) => `/work/${slug}`)];
+  const paths = ["", ...publishedSlugs.map((slug) => `/work/${slug}`)];
   return paths.flatMap((path) =>
     locales.map((lang) => ({
       url: `${siteUrl}/${lang}${path}`,

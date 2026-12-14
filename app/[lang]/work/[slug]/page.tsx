@@ -3,12 +3,12 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/Container";
-import { caseStudySlugs, getContent, isCaseStudySlug } from "@/content";
+import { publishedSlugs, getContent, isCaseStudySlug } from "@/content";
 import { alternates, hasLocale, locales } from "@/lib/i18n";
 
 export function generateStaticParams() {
   return locales.flatMap((lang) =>
-    caseStudySlugs.map((slug) => ({ lang, slug })),
+    publishedSlugs.map((slug) => ({ lang, slug })),
   );
 }
 
