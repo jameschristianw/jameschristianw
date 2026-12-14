@@ -1,5 +1,9 @@
-export const locales = ["en", "id"] as const;
-export type Locale = (typeof locales)[number];
+/** Every locale that has content in /content. */
+export const allLocales = ["en", "id"] as const;
+export type Locale = (typeof allLocales)[number];
+
+/** Locales the site serves. Indonesian is off until its copy is brought up to date. */
+export const locales: readonly Locale[] = ["en"];
 export const defaultLocale: Locale = "en";
 
 export const hasLocale = (value: string): value is Locale =>
@@ -7,14 +11,13 @@ export const hasLocale = (value: string): value is Locale =>
 
 export const siteUrl = "https://jamescwira.com";
 
-/** hreflang alternates for a path that exists in every locale, e.g. "" or "/work/bakti". */
+/** hreflang alternates for a path that exists in every served locale, e.g. "" or "/work/bakti". */
 export function alternates(lang: Locale, path = "") {
   return {
     canonical: `${siteUrl}/${lang}${path}`,
     languages: {
-      en: `${siteUrl}/en${path}`,
-      id: `${siteUrl}/id${path}`,
-      "x-default": `${siteUrl}/en${path}`,
+      ...Object.fromEntries(locales.map((locale) => [locale, `${siteUrl}/${locale}${path}`])),
+      "x-default": `${siteUrl}/${defaultLocale}${path}`,
     },
   };
 }
