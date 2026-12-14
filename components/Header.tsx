@@ -11,7 +11,6 @@ export function Header({ lang, profile }: { lang: Locale; profile: Profile }) {
     { href: `/${lang}#work`, label: ui.nav.work },
     { href: `/${lang}#toolkit`, label: ui.nav.toolkit },
     { href: `/${lang}#approach`, label: ui.nav.approach },
-    { href: `/${lang}#contact`, label: ui.nav.contact },
   ];
 
   return (

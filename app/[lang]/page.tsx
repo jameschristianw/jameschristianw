@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
 import { Approach } from "@/components/Approach";
-import { Contact } from "@/components/Contact";
 import { Container } from "@/components/Container";
 import { EarlierWork } from "@/components/EarlierWork";
 import { Experience } from "@/components/Experience";
