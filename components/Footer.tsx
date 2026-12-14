@@ -8,14 +8,13 @@ export function Footer({ profile }: { profile: Profile }) {
         <p>
           © {profile.name}. {profile.footer.builtWith}
         </p>
-        <a
+        {/* <a
           href="https://github.com/jameschristianw/jameschristianw"
           target="_blank"
           rel="noopener"
-          className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-ink"
-        >
+          className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-ink">
           {profile.footer.source}
-        </a>
+        </a> */}
       </Container>
     </footer>
   );
